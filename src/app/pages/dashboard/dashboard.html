@@ -1,70 +1,88 @@
-<div *ngIf="me$ | async as me" class="mb-6">
-  <p class="text-xs text-slate-400 uppercase tracking-[0.25em]">
-    Welcome back
-  </p>
-
-  <h1 class="text-2xl font-semibold mt-1">
-    {{ me.userName }}
-  </h1>
-
-  <p class="text-sm text-slate-500">
-    {{ me.email }}
-  </p>
-</div>
-
-<!-- CONTAINER FOR POSTS + PROJECTS -->
-<div class="mt-8 grid gap-8 lg:grid-cols-3 items-start">
-
-  <!-- LEFT COLUMN: POSTS -->
-  <section *ngIf="posts$ | async as posts" class="lg:col-span-2">
-    <h2 class="text-lg font-semibold mb-3">
-      Latest posts
-    </h2>
-
-    <p *ngIf="posts.length === 0" class="text-sm text-slate-500">
-      No posts yet.
+@if (me$ | async; as me) {
+  <div class="mb-6">
+    <p class="text-xs text-slate-400 uppercase tracking-[0.25em]">
+      Welcome back
     </p>
 
-    <ul *ngIf="posts.length > 0" class="space-y-3">
-      <li *ngFor="let post of posts" class="border rounded-lg p-3">
-        <h3 class="font-semibold text-base">
-          {{ post.title }}
-        </h3>
+    <h1 class="text-2xl font-semibold mt-1">
+      {{ me.userName }}
+    </h1>
 
-        <p class="text-xs text-slate-500 mt-1">
-          {{ post.createdAt | date:'short' }}
+    <p class="text-sm text-slate-500">
+      {{ me.email }}
+    </p>
+  </div>
+} @else {
+  <p class="text-sm text-slate-500">
+    Please sign in to view your dashboard.
+  </p>
+}
+
+<div class="mt-8 grid gap-8 lg:grid-cols-3 items-start">
+
+  @if (posts$ | async; as posts) {
+    <section class="lg:col-span-2">
+      <h2 class="text-lg font-semibold mb-3">
+        Latest posts
+      </h2>
+
+      @if (posts.length > 0) {
+        <ul class="space-y-3">
+          @for (post of posts; track post) {
+            <li class="border rounded-lg p-3">
+              <h3 class="font-semibold text-base">
+                {{ post.title }}
+              </h3>
+
+              <p class="text-xs text-slate-500 mt-1">
+                {{ post.createdAt | date:'short' }}
+              </p>
+
+              <p class="mt-2 text-sm text-slate-100">
+                {{ post.content }}
+              </p>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="text-sm text-slate-500">
+          No posts yet.
         </p>
+      }
+    </section>
+  }
 
-        <p class="mt-2 text-sm text-slate-100">
-          {{ post.content }}
-        </p>
-      </li>
-    </ul>
-  </section>
+  @if (projects$ | async; as projects) {
+    <aside class="lg:col-span-1">
+      <h2 class="text-lg font-semibold mb-3">
+        Public projects
+      </h2>
 
-  <!-- RIGHT COLUMN: PROJECTS -->
-  <aside *ngIf="projects$ | async as projects" class="lg:col-span-1">
-    <h2 class="text-lg font-semibold mb-3">
-      Public projects
-    </h2>
+      @if (projects.length > 0) {
+        <ul class="space-y-3">
+          @for (p of projects; track p) {
+            <li class="border rounded-lg p-3">
+              <p class="text-xs text-slate-400 uppercase tracking-[0.2em]">
+                {{ p.ownerUserName }}
+              </p>
+              <h3 class="text-sm font-semibold">
+                {{ p.projectName }}
+              </h3>
 
-    <div *ngIf="projects.length === 0" class="text-sm text-slate-500">
-      No projects yet.
-    </div>
-
-    <ul *ngIf="projects.length > 0" class="space-y-3">
-      <li *ngFor="let p of projects" class="border rounded-lg p-3">
-        <p class="text-xs text-slate-400 uppercase tracking-[0.2em]">
-          {{ p.ownerUserName }}
-        </p>
-        <h3 class="text-sm font-semibold">
-          {{ p.projectName }}
-        </h3>
-        <p class="text-xs text-slate-500" *ngIf="p.description">
-          {{ p.description }}
-        </p>
-      </li>
-    </ul>
-  </aside>
+              @if (p.description) {
+                <p class="text-xs text-slate-500">
+                  {{ p.description }}
+                </p>
+              }
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="text-sm text-slate-500">
+          No projects yet.
+        </div>
+      }
+    </aside>
+  }
 
 </div>

@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import {ProfileService} from '../service/profile.service';
 import {Observable, tap} from 'rxjs';
 import { MeResult } from '../models/meResult';
-import {NgIf, AsyncPipe, NgFor, DatePipe} from '@angular/common';
+import { AsyncPipe, DatePipe} from '@angular/common';
 import {ProjectsService} from './services/projects.service';
 import {ProjectFeedItem} from './types/project.projectfeeditem';
 import {PostFeedItem} from './types/post.feeditem';
@@ -10,7 +10,7 @@ import {PostsService} from './services/post.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [NgIf, AsyncPipe, NgFor, DatePipe],
+  imports: [AsyncPipe, DatePipe],
   standalone: true,
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
