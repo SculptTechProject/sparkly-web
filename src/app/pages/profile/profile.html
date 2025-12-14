@@ -1,0 +1,20 @@
+<p>profile works!</p>
+@if (me$ | async; as me) {
+  <div class="mb-6">
+    <p class="text-xs text-slate-400 uppercase tracking-[0.25em]">
+      Welcome back
+    </p>
+
+    <h1 class="text-2xl font-semibold mt-1">
+      {{ me.userName }}
+    </h1>
+
+    <p class="text-sm text-slate-500">
+      {{ me.email }}
+    </p>
+  </div>
+} @else {
+  <p class="text-sm text-slate-500">
+    Please sign in to view your dashboard.
+  </p>
+}
